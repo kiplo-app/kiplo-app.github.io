@@ -1,0 +1,85 @@
+/* Pages Aide et Confidentialité de Kiplo : même charte que l'accueil */
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Caveat;src:url(/assets/fonts/caveat-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--paper:#F4EEE3;--sheet:#FBF8F2;--ink:#2A2420;--ink2:#5C524A;--ink3:#8A7E72;--coral:#C8462A;--line:#DCD1C1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:20;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px}
+
+/* barre du haut, comme l'accueil */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.logo img{display:block;width:34px;height:34px}
+.top nav{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--ink2)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]{font-weight:600}
+.lang{font-size:13px;letter-spacing:1px;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px}
+.btn:hover{background:#000}
+
+/* page */
+.doc{max-width:760px;padding:56px 0 90px}
+.kind{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--coral);font-weight:600}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,6vw,68px);line-height:1;font-weight:500;letter-spacing:-1.5px;margin:16px 0 18px}
+.lead{font-size:20px;color:var(--ink2);max-width:32em}
+.updated{font-size:14px;color:var(--ink3)}
+.doc__head{margin-bottom:40px}
+.doc__head p+p{margin-top:16px}
+.doc__head a:not(.btn){color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+
+h2{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:500;letter-spacing:-.5px;line-height:1.15;margin:52px 0 14px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:600;margin:26px 0 8px}
+.prose p,.prose li{font-size:17px;color:var(--ink2)}
+.prose p+p{margin-top:12px}
+.prose ul,.prose ol{padding-left:1.3em;display:grid;gap:8px;margin:10px 0}
+.prose strong{color:var(--ink);font-weight:600}
+.prose a,.doc__end a,.email{color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+.note{font-size:15px;color:var(--ink3)}
+
+/* encarts : une feuille de papier posée sur la page */
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 18px 30px -26px rgba(60,40,20,.5)}
+.card h2{margin:0 0 12px;font-size:24px}
+.card ul,.card ol{padding-left:1.2em;display:grid;gap:8px;color:var(--ink2)}
+.tldr{margin-bottom:18px}
+.tldr strong{color:var(--ink)}
+.toc{margin-bottom:10px}
+.toc ol{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:28px;font-size:15px}
+.toc a:hover{color:var(--coral)}
+
+/* questions fréquentes */
+.faq{display:grid;gap:10px;margin-top:6px}
+.faq .card{padding:0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 22px;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--coral);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.answer{padding:0 22px 20px}
+.answer p{font-size:16px;color:var(--ink2)}
+.answer p+p{margin-top:10px}
+.answer strong{color:var(--ink)}
+
+.contact-card{margin-top:52px}
+.contact-card p{color:var(--ink2);margin-bottom:18px}
+.doc__end{margin-top:34px;color:var(--ink2)}
+
+/* bas de page, comme l'accueil */
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:700px){
+  .top nav{gap:16px}
+  .top .btn{font-size:13.5px;padding:10px 13px;white-space:nowrap}
+  .top nav .hide{display:none}
+  .doc{padding-top:36px}
+  .card{padding:20px}
+}
+
+@media (max-width:520px){.top .wrap{width:calc(100% - 32px)}.logo{font-size:23px;gap:8px}.logo img{width:28px!important;height:28px!important}.top nav{gap:12px}.top .btn,.top .nav-cta{font-size:13px;padding:9px 11px}}
