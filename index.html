@@ -65,20 +65,21 @@ h1 .u path{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;str
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* la vraie appli, dans le Duo */
-.dev-film{position:relative;margin:0 auto;transform:rotate(-3deg);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.dev-film{position:relative;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .dev-film.open{width:100%}
 .dev-film.closed{display:none;width:min(320px,80%)}
-.dev-film .frame{width:100%}
-.dev-film video{position:absolute;object-fit:cover;background:#EDE8E0}
-.open video{left:1.33%;top:1.87%;width:97.34%;height:96.26%;border-radius:5.99%/8.52%}
-.closed video{left:3.04%;top:1.85%;width:94.33%;height:96.31%;border-radius:12.45%/8.55%}
-.crease{position:absolute;left:50%;top:1.87%;height:96.26%;width:1.4%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(40,30,20,.13) 42%,rgba(255,255,255,.4) 62%,transparent);pointer-events:none}
-.pull{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;background:none;cursor:grab;transition:opacity .3s}
+.dev-film .frame{position:relative;z-index:1;width:100%;filter:none;pointer-events:none}
+img.apple{filter:none!important}
+.dev-film video{position:absolute;z-index:0;object-fit:cover;background:#EDE8E0}
+.open video{left:3.7%;top:5.1%;width:92.6%;height:89.8%}
+.closed video{left:5.4%;top:3.45%;width:89.2%;height:93.1%}
+.crease{position:absolute;z-index:1;left:50%;top:5.34%;height:89.32%;width:1.4%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(40,30,20,.13) 42%,rgba(255,255,255,.4) 62%,transparent);pointer-events:none}
+.pull{position:absolute;z-index:2;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;background:none;cursor:grab;transition:opacity .3s}
 .pull::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px #fff}
 .pull::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--coral);animation:ping 1.5s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes ping{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
 .dev-film.playing .pull{opacity:0;pointer-events:none}
-.tag{position:absolute;z-index:2;font-family:Caveat;font-weight:700;font-size:27px;line-height:1.1;color:var(--ink);background:#FFFBF2;padding:4px 14px 7px;border-radius:12px;box-shadow:0 10px 22px -8px rgba(60,40,20,.4);white-space:nowrap;opacity:0;transform:rotate(-4deg) translateY(8px) scale(.92);transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.tag{position:absolute;z-index:3;font-family:Caveat;font-weight:700;font-size:27px;line-height:1.1;color:var(--ink);background:#FFFBF2;padding:4px 14px 7px;border-radius:12px;box-shadow:0 10px 22px -8px rgba(60,40,20,.4);white-space:nowrap;opacity:0;transform:rotate(-4deg) translateY(8px) scale(.92);transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .tag b{color:var(--coral)}
 .tag.show{opacity:1;transform:rotate(-4deg)}
 .brand{white-space:nowrap;font-weight:600;color:var(--ink)}
@@ -345,29 +346,29 @@ footer nav{display:flex;gap:22px}
 </div>
 <div class="vis">
 <figure class="dev-film open" data-src="img/film-duo-ouvert.mp4" data-caps='[["notes",4.4,7.05],["turn",7.2,99]]'>
-<img class="frame" src="img/duo-ouvert.webp" alt="" width="1124" height="799">
+<img class="frame" src="img/duo-ouvert-cadre.webp" alt="" width="1400" height="1017">
 <video muted playsinline preload="none" poster="img/film-duo-ouvert.webp" aria-label="La vraie appli sur l’iPhone Duo ouvert : on tire l’élastique, le carnet s’ouvre, les pages se tournent"></video>
 <i class="crease"></i>
-<button class="pull" type="button" aria-label="Tirer l’élastique" style="left:42.6%;top:45.3%"></button>
-<div class="vcard" data-x="14" data-y="13" data-r="-9" data-tx="35.5" data-ty="45.3" data-tag="inR"><img src="img/v-tiktok.webp" alt=""><svg class="lg"><use href="#i-tt"/></svg><b>@chef.nonna</b></div>
-<div class="vcard" data-x="36" data-y="4" data-r="5" data-tx="35.5" data-ty="45.3" data-tag="inR"><img src="img/v-insta.webp" alt=""><svg class="lg"><use href="#i-ig"/></svg><b>@pasta.lab</b></div>
-<div class="vcard" data-x="61" data-y="11" data-r="8" data-tx="56.4" data-ty="45.3" data-tag="inV"><img src="img/v-youtube.webp" alt=""><svg class="lg"><use href="#i-yt"/></svg><b>Road Notes</b></div>
+<button class="pull" type="button" aria-label="Tirer l’élastique" style="left:42.99%;top:45.64%"></button>
+<div class="vcard" data-x="14" data-y="13" data-r="-9" data-tx="36.26" data-ty="45.64" data-tag="inR"><img src="img/v-tiktok.webp" alt=""><svg class="lg"><use href="#i-tt"/></svg><b>@chef.nonna</b></div>
+<div class="vcard" data-x="36" data-y="4" data-r="5" data-tx="36.26" data-ty="45.64" data-tag="inR"><img src="img/v-insta.webp" alt=""><svg class="lg"><use href="#i-ig"/></svg><b>@pasta.lab</b></div>
+<div class="vcard" data-x="61" data-y="11" data-r="8" data-tx="56.07" data-ty="45.64" data-tag="inV"><img src="img/v-youtube.webp" alt=""><svg class="lg"><use href="#i-yt"/></svg><b>Road Notes</b></div>
 <span class="tag" data-k="inR" style="left:20%;top:60%">✓ rangées dans <b>Recettes</b></span>
 <span class="tag" data-k="inV" style="left:46%;top:60%">✓ rangée dans <b>Voyages</b></span>
-<span class="tag" data-k="pull" style="left:46%;top:39%">← tire l’élastique !</span>
+<span class="tag" data-k="pull" style="left:46.21%;top:39.79%">← tire l’élastique !</span>
 <span class="tag" data-k="notes" style="right:2%;top:-7%">tes notes, <b>à la seconde près</b> ↓</span>
 <span class="tag" data-k="turn" style="left:16%;bottom:-6%">↑ ça se feuillette, <b>comme un vrai carnet</b></span>
 </figure>
 <figure class="dev-film closed" data-src="img/film-duo-ferme.mp4" data-caps='[["page",5.3,6.9],["turn",7.0,99]]'>
-<img class="frame" src="img/duo-ferme.webp" alt="" width="741" height="1056">
+<img class="frame" src="img/duo-ferme-cadre.webp" alt="" width="760" height="1059">
 <video muted playsinline preload="none" poster="img/film-duo-ferme.webp" aria-label="La vraie appli : on tire l’élastique, le carnet s’ouvre, les pages se tournent"></video>
-<button class="pull" type="button" aria-label="Tirer l’élastique" style="left:73.5%;top:42.3%"></button>
-<div class="vcard" data-x="16" data-y="13" data-r="-9" data-tx="59" data-ty="40.4" data-tag="inR"><img src="img/v-tiktok.webp" alt=""><svg class="lg"><use href="#i-tt"/></svg><b>@chef.nonna</b></div>
-<div class="vcard" data-x="50" data-y="5" data-r="5" data-tx="59" data-ty="40.4" data-tag="inR"><img src="img/v-insta.webp" alt=""><svg class="lg"><use href="#i-ig"/></svg><b>@pasta.lab</b></div>
+<button class="pull" type="button" aria-label="Tirer l’élastique" style="left:71.93%;top:42.58%"></button>
+<div class="vcard" data-x="16" data-y="13" data-r="-9" data-tx="58.28" data-ty="40.75" data-tag="inR"><img src="img/v-tiktok.webp" alt=""><svg class="lg"><use href="#i-tt"/></svg><b>@chef.nonna</b></div>
+<div class="vcard" data-x="50" data-y="5" data-r="5" data-tx="58.28" data-ty="40.75" data-tag="inR"><img src="img/v-insta.webp" alt=""><svg class="lg"><use href="#i-ig"/></svg><b>@pasta.lab</b></div>
 <div class="vcard" data-x="84" data-y="13" data-r="8" data-tx="24.7" data-ty="73" data-tag="inV"><img src="img/v-youtube.webp" alt=""><svg class="lg"><use href="#i-yt"/></svg><b>Road Notes</b></div>
 <span class="tag" data-k="inR" style="left:22%;top:56%">✓ dans <b>Recettes</b></span>
 <span class="tag" data-k="inV" style="left:4%;top:88%">✓ dans <b>Voyages</b></span>
-<span class="tag" data-k="pull" style="right:31%;top:37%">tire l’élastique ! →</span>
+<span class="tag" data-k="pull" style="right:32.3%;top:37.48%">tire l’élastique ! →</span>
 <span class="tag" data-k="page" style="left:-4%;top:-5%">une vidéo, <b>une page</b></span>
 <span class="tag" data-k="turn" style="left:-4%;bottom:-5%">↑ et ça <b>se feuillette.</b></span>
 </figure>
@@ -389,7 +390,7 @@ footer nav{display:flex;gap:22px}
 <div class="bento">
 
 <div class="tile t-share"><h3>Partage. C’est rangé.</h3><p class="sub">Depuis TikTok, Insta ou YouTube.</p>
-<div class="stage share-stage"><img class="phone" src="img/iphone-partage.webp" alt=""><img class="cover" src="img/c-recettes.webp" alt="">
+<div class="stage share-stage"><img class="phone apple" src="img/iphone-partage.webp" alt=""><img class="cover" src="img/c-recettes.webp" alt="">
 <div class="fly"><i></i>Les pâtes fraîches</div><div class="toast">✓ Rangée dans Recettes</div></div></div>
 
 <div class="tile t-tip"><h3>L’essentiel, en une ligne.</h3>
@@ -424,8 +425,8 @@ footer nav{display:flex;gap:22px}
 <div class="devices-box">
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true">iPhone<i class="p"></i></button><button role="tab" aria-selected="false">iPhone Duo<i class="p"></i></button><button role="tab" aria-selected="false">iPad<i class="p"></i></button><button role="tab" aria-selected="false">Mac<i class="p"></i></button></div>
 <div class="devstage">
-<div class="slide show"><img src="img/iphone-note.webp" alt="Kiplo sur iPhone" loading="lazy"><p>Dans la poche : <b>partage, note, regarde.</b></p></div>
-<div class="slide"><div class="duo-cycle"><img class="show" src="img/duo-ferme.webp" alt="Duo fermé" loading="lazy"><img src="img/duo-demi.webp" alt="Duo à moitié plié" loading="lazy"><img src="img/duo-ouvert.webp" alt="Duo ouvert" loading="lazy"></div><p><b class="duo-label">Fermé</b> : <span class="duo-text">tout sous le pouce.</span></p></div>
+<div class="slide show"><img class="apple" src="img/iphone-note.webp" alt="Kiplo sur iPhone" loading="lazy"><p>Dans la poche : <b>partage, note, regarde.</b></p></div>
+<div class="slide"><div class="duo-cycle"><img class="show apple" src="img/duo-ferme.webp" alt="Duo fermé" loading="lazy"><img class="apple" src="img/duo-demi.webp" alt="Duo à moitié plié" loading="lazy"><img class="apple" src="img/duo-ouvert.webp" alt="Duo ouvert" loading="lazy"></div><p><b class="duo-label">Fermé</b> : <span class="duo-text">tout sous le pouce.</span></p></div>
 <div class="slide"><img src="img/ipad-pencil.webp" alt="Kiplo sur iPad" loading="lazy"><p>En grand, <b>et au crayon.</b></p></div>
 <div class="slide"><img src="img/mac-astuce.webp" alt="Kiplo sur Mac" loading="lazy"><p>Colle le lien, <b>c’est rangé.</b></p></div>
 </div></div>
