@@ -268,7 +268,7 @@ footer nav{display:flex;gap:22px}
 .rot{display:inline-grid;vertical-align:bottom;color:var(--coral);font-family:Fraunces;font-style:italic}
 .rot span{grid-area:1/1;opacity:0;transform:translateY(12px);transition:all .5s cubic-bezier(.22,1,.36,1);white-space:nowrap}
 .rot span.show{opacity:1;transform:none}
-.t-sync img{width:min(900px,100%);margin:26px auto 0;display:block}
+.t-sync img{width:min(1000px,100%);height:auto;margin:26px auto 0;display:block}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .chips span{border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:500;background:var(--paper)}
 
@@ -296,6 +296,7 @@ footer nav{display:flex;gap:22px}
 @media (max-width:900px){
   .bento{grid-template-columns:1fr}
   .tile,.t-share,.t-tip,.t-note,.t-covers,.t-soir,.t-pencil,.t-sync{grid-column:auto;grid-row:auto}
+  .t-sync{padding:30px 10px 0}.t-sync img{margin-top:18px}
   .t-share{min-height:520px}
   .devstage{height:120vw}
   .sticky{display:flex;align-items:center;gap:12px;position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 34px -10px rgba(30,20,10,.55);transform:translateY(160%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
@@ -399,7 +400,7 @@ footer nav{display:flex;gap:22px}
 
 <div class="tile t-sync"><h3>Partout, avec iCloud.</h3>
 <p class="sync-line">Rangé sur l’iPhone, <span class="rot"><span class="show">regardé sur l’iPad.</span><span>noté sur le Mac.</span><span>ouvert sur le Duo.</span></span></p>
-<img src="img/trio.webp" alt="Les mêmes carnets sur iPhone, iPad et Mac" loading="lazy">
+<img src="img/partout.webp" alt="Les mêmes carnets sur iPhone, iPad et Mac, reliés par iCloud" loading="lazy" width="1800" height="1051">
 <div class="chips" style="margin-bottom:34px"><span>Sans compte</span><span>Sans pub</span><span>Rien de collecté</span><span>12 langues</span></div></div>
 </div>
 </section>
