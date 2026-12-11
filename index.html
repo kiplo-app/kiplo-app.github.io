@@ -147,6 +147,9 @@ h2{font-family:Fraunces;font-size:clamp(38px,5vw,58px);font-weight:500;letter-sp
 
 .end{text-align:center;padding:90px 0 100px}
 .end .when{display:block;margin-top:14px}
+.beta{flex-basis:100%;font-size:16px;font-weight:600;color:var(--ink);opacity:.8}
+.beta a{color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+.end .beta{display:block;margin-top:10px}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--ink3)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer nav{display:flex;gap:22px}
@@ -334,7 +337,7 @@ footer nav{display:flex;gap:22px}
 <div class="kick">Le carnet de tes vidéos</div>
 <h1>Tes vidéos,<br><i class="u">enfin rangées.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M3 13 C 60 5, 120 17, 180 9 S 265 5, 297 10"/></svg></i></h1>
 <p class="lead">Les vidéos <span class="brand"><svg><use href="#i-tt"/></svg>TikTok</span>, <span class="brand"><svg><use href="#i-ig"/></svg>Instagram</span> et <span class="brand"><svg><use href="#i-yt"/></svg>YouTube</span> que tu gardes deviennent de vrais carnets en papier, avec tes notes calées à la seconde près.</p>
-<div class="cta"><a class="btn coral store" id="cta-main" href="https://apps.apple.com/app/id6841925467"><span>Précommander gratuitement</span><small>sur l’App Store</small></a><span class="when" id="when">le 14 janvier !</span></div>
+<div class="cta"><a class="btn coral store" id="cta-main" href="https://apps.apple.com/app/id6841925467"><span>Précommander gratuitement</span><small>sur l’App Store</small></a><span class="when" id="when">le 14 janvier !</span><span class="beta">Impatient ? <a href="https://testflight.apple.com/join/mRaVQQ6b">Essaie la bêta dès maintenant</a> et donne-nous ton avis.</span></div>
 <p class="devices">iPhone · iPhone Duo · iPad · Mac · gratuit, sans compte, sans pub</p>
 </div>
 <div class="vis">
@@ -462,6 +465,7 @@ setInterval(()=>{if(d!==1)return;duo[q].classList.remove('show');q=(q+1)%3;duo[q
 <h2>Tes vidéos méritent<br>un beau carnet.</h2>
 <p style="margin-top:28px"><a class="btn coral store" href="https://apps.apple.com/app/id6841925467"><span>Précommander gratuitement</span><small>sur l’App Store</small></a></p>
 <span class="when" id="when-end">disponible le 14 janvier 2027</span>
+<span class="beta">ou <a href="https://testflight.apple.com/join/mRaVQQ6b">essaie la bêta gratuite dès maintenant</a></span>
 </section>
 </main>
 
