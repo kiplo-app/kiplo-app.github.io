@@ -69,9 +69,9 @@ h1 .u path{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;str
 .dev-film.closed{display:none;width:min(320px,80%)}
 .dev-film .frame{width:100%}
 .dev-film video{position:absolute;object-fit:cover;background:#EDE8E0}
-.open video{left:3.27%;top:3.89%;width:93.55%;height:90.48%;border-radius:4.2%/6%}
-.closed video{left:4.87%;top:3.18%;width:90.26%;height:93.09%;border-radius:10%/6.9%}
-.crease{position:absolute;left:50%;top:3.9%;height:90.5%;width:1.4%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(40,30,20,.13) 42%,rgba(255,255,255,.4) 62%,transparent);pointer-events:none}
+.open video{left:1.33%;top:1.87%;width:97.34%;height:96.26%;border-radius:5.99%/8.52%}
+.closed video{left:3.04%;top:1.85%;width:94.33%;height:96.31%;border-radius:12.45%/8.55%}
+.crease{position:absolute;left:50%;top:1.87%;height:96.26%;width:1.4%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(40,30,20,.13) 42%,rgba(255,255,255,.4) 62%,transparent);pointer-events:none}
 .pull{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;background:none;cursor:grab;transition:opacity .3s}
 .pull::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px #fff}
 .pull::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--coral);animation:ping 1.5s cubic-bezier(.22,1,.36,1) infinite}
@@ -204,6 +204,15 @@ footer nav{display:flex;gap:22px}
 
 /* 3. Note à la seconde */
 .player{background:#3A332E;border-radius:16px 16px 0 0;padding:22px 20px 26px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
+.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform-origin:42% 45%;transition:transform .25s linear}
+.vid .vbadge{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center;background:rgba(20,15,12,.62);color:#fff;font-size:12px;font-weight:600;padding:5px 10px 5px 6px;border-radius:99px}
+.vid .vbadge svg{width:15px;height:15px}
+.vid .vpause{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(20,15,12,.45);display:grid;place-items:center}
+.vid .vpause::before{content:"";width:12px;height:15px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.vid::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.vid.snap::after{animation:snap .45s ease-out}
+@keyframes snap{0%{opacity:.55}100%{opacity:0}}
 .bar{position:relative;height:6px;border-radius:9px;background:#5A514A;margin:14px 0 8px}
 .bar b{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--paper);width:0}
 .bar s{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;left:0;margin-left:-7px}
@@ -324,7 +333,7 @@ footer nav{display:flex;gap:22px}
 </div>
 <div class="vis">
 <figure class="dev-film open" data-src="img/film-duo-ouvert.mp4" data-caps='[["notes",4.4,7.05],["turn",7.2,99]]'>
-<img class="frame" src="img/duo-ouvert.webp" alt="" width="1100" height="798">
+<img class="frame" src="img/duo-ouvert.webp" alt="" width="1124" height="799">
 <video muted playsinline preload="none" poster="img/film-duo-ouvert.webp" aria-label="La vraie appli sur l’iPhone Duo ouvert : on tire l’élastique, le carnet s’ouvre, les pages se tournent"></video>
 <i class="crease"></i>
 <button class="pull" type="button" aria-label="Tirer l’élastique" style="left:42.6%;top:45.3%"></button>
@@ -338,7 +347,7 @@ footer nav{display:flex;gap:22px}
 <span class="tag" data-k="turn" style="left:16%;bottom:-6%">↑ ça se feuillette, <b>comme un vrai carnet</b></span>
 </figure>
 <figure class="dev-film closed" data-src="img/film-duo-ferme.mp4" data-caps='[["page",5.3,6.9],["turn",7.0,99]]'>
-<img class="frame" src="img/duo-ferme.webp" alt="" width="760" height="1071">
+<img class="frame" src="img/duo-ferme.webp" alt="" width="741" height="1056">
 <video muted playsinline preload="none" poster="img/film-duo-ferme.webp" aria-label="La vraie appli : on tire l’élastique, le carnet s’ouvre, les pages se tournent"></video>
 <button class="pull" type="button" aria-label="Tirer l’élastique" style="left:73.5%;top:42.3%"></button>
 <div class="vcard" data-x="16" data-y="13" data-r="-9" data-tx="59" data-ty="40.4" data-tag="inR"><img src="img/v-tiktok.webp" alt=""><svg class="lg"><use href="#i-tt"/></svg><b>@chef.nonna</b></div>
@@ -373,6 +382,7 @@ footer nav{display:flex;gap:22px}
 
 <div class="tile t-note"><h3>Note au bon moment.</h3><p class="sub">Essaie : touche « Noter ».</p>
 <div class="stage" style="display:flex;align-items:flex-end"><div class="player" style="width:100%">
+<div class="vid"><img src="img/note-pates.webp" alt="Une vidéo TikTok de pâtes fraîches en train de jouer" loading="lazy" width="560" height="825"><span class="vbadge"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok · @chef.nonna</span><span class="vpause" aria-hidden="true"></span></div>
 <div class="bar"><b></b><s></s></div><div class="times"><span class="cur">0:00</span><span>0:58</span></div>
 <div class="notes-n" aria-live="polite"></div>
 <button class="notebtn" type="button"><span style="color:var(--coral)">●</span> Noter à <span class="cur2">0:00</span></button></div>
@@ -416,13 +426,14 @@ const tp=document.querySelector('[data-type]'),full=tp.dataset.type;let k=0,hold
 setInterval(()=>{if(!vis(tp))return;if(k<=full.length){tp.innerHTML=full.slice(0,k)+'<span class="caret"></span>';k++}else if(++hold>40){k=0;hold=0}},55);
 // note à la seconde : le visiteur essaie lui-même
 const bar=document.querySelector('.t-note .bar'),b=bar.querySelector('b'),s=bar.querySelector('s'),list=document.querySelector('.notes-n'),btn=document.querySelector('.notebtn'),tryme=document.querySelector('.t-note .try'),cur=document.querySelectorAll('.t-note .cur,.t-note .cur2');
+const vid=document.querySelector('.t-note .vid'),vimg=vid.querySelector('img');
 const NOTES=['Farine 00 et 3 œufs.','Pétrir 8 min !','30 min au frais.','Étaler très fin.','Bien fariner.'];
 let t=0,n=0,touched=false,demo=false;const fmt=x=>'0:'+String(Math.floor(x)).padStart(2,'0');
-function note(){const sec=Math.floor(t),p=t/58*100;btn.classList.add('tap');setTimeout(()=>btn.classList.remove('tap'),160);
+function note(){const sec=Math.floor(t),p=t/58*100;btn.classList.add('tap');vid.classList.remove('snap');void vid.offsetWidth;vid.classList.add('snap');setTimeout(()=>btn.classList.remove('tap'),160);
  const c=document.createElement('div');c.className='chip';c.innerHTML='<em>'+fmt(sec)+'</em><span></span>';c.lastChild.textContent=NOTES[n++%NOTES.length];list.prepend(c);[...list.children].slice(2).forEach(x=>x.remove());
  const u=document.createElement('u');u.style.left=p+'%';bar.insertBefore(u,s);requestAnimationFrame(()=>u.classList.add('show'));[...bar.querySelectorAll('u')].slice(0,-3).forEach(x=>x.remove())}
 btn.addEventListener('click',()=>{touched=true;tryme.classList.remove('show');note()});
-setInterval(()=>{if(!vis(bar))return;t+=.5;if(t>58){t=0;bar.querySelectorAll('u').forEach(x=>x.remove())}const p=t/58*100;b.style.width=p+'%';s.style.left=p+'%';cur.forEach(c=>c.textContent=fmt(t));
+setInterval(()=>{if(!vis(bar))return;t+=.5;if(t>58){t=0;bar.querySelectorAll('u').forEach(x=>x.remove())}const p=t/58*100;b.style.width=p+'%';s.style.left=p+'%';vimg.style.transform='scale('+(1.02+t/58*.16).toFixed(3)+') translateX('+(-t/58*3).toFixed(2)+'%)';cur.forEach(c=>c.textContent=fmt(t));
  if(!touched&&!demo&&t===12){demo=true;note();setTimeout(()=>{if(!touched)tryme.classList.add('show')},900)}},250);
 // couvertures en éventail
 const fan=document.querySelector('.fan');setInterval(()=>{if(vis(fan))fan.classList.toggle('open')},1800);
