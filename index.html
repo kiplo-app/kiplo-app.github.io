@@ -91,8 +91,13 @@ h1 .u path{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;str
 
 /* film */
 .film{margin:40px auto 0;text-align:center}
-.screen{display:block;position:relative;margin:26px auto 0;max-width:980px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#1d1916 url(img/duo-ouvert.webp) center 55%/86% no-repeat;box-shadow:0 30px 60px -30px rgba(60,40,20,.5)}
-.screen::after{content:"";position:absolute;inset:0;background:rgba(20,15,10,.28)}
+.screen{display:block;position:relative;margin:26px auto 0;max-width:980px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#1b1714;box-shadow:0 30px 60px -30px rgba(60,40,20,.5);cursor:pointer}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.screen::after{content:"";position:absolute;inset:0;background:rgba(20,15,10,.28);transition:opacity .3s;pointer-events:none}
+.screen.on::after,.screen.on .play{opacity:0;pointer-events:none}
+.screen .play{transition:opacity .3s}
+.screen:hover .play b{transform:scale(1.06)}
+.play b{transition:transform .2s}
 .play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;gap:14px;color:#fff}
 .play b{width:84px;height:84px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .play b::before{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
@@ -363,12 +368,15 @@ footer nav{display:flex;gap:22px}
 </div>
 </section>
 
+
+
+
 <section class="film" id="film">
-<h2>Kiplo en 40 secondes.</h2>
-<a class="screen" href="#film" aria-label="Regarder le film"><span class="play"><b></b><span>Regarder le film · 40 s</span></span></a>
+<h2>Kiplo en 15 secondes.</h2>
+<div class="screen" role="button" tabindex="0" aria-label="Regarder le film de Kiplo, 15 secondes">
+<video src="img/film.mp4" poster="img/film-poster.webp" preload="none" playsinline width="1280" height="720"></video>
+<span class="play"><b></b><span>Regarder le film · 15 s</span></span></div>
 </section>
-
-
 
 <section class="sec" id="tout">
 <div class="sec-head"><h2>Ce que fait Kiplo.</h2></div>
@@ -506,6 +514,14 @@ else{document.querySelectorAll('.store span').forEach(a=>a.textContent='Téléch
 const st=document.querySelector('.sticky'),ctas=[document.getElementById('cta-main'),document.querySelector('.end .btn')],vis2=new Map(ctas.map(c=>[c,true]));
 const io3=new IntersectionObserver(es=>{es.forEach(e=>vis2.set(e.target,e.isIntersecting));const on=[...vis2.values()].every(x=>!x);st.classList.toggle('show',on);document.body.classList.toggle('stk',on)});ctas.forEach(c=>io3.observe(c));
 })();
+</script>
+<script>
+// le film : un toucher le lance avec le son ; la fin remet l'image d'attente
+(()=>{const sc=document.querySelector('.film .screen'),v=sc.querySelector('video');
+const go=()=>{if(sc.classList.contains('on')){v.paused?v.play():v.pause();return}sc.classList.add('on');v.controls=true;v.muted=false;v.currentTime=0;v.play()};
+sc.addEventListener('click',e=>{if(e.target===v&&sc.classList.contains('on'))return;go()});
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+v.addEventListener('ended',()=>{sc.classList.remove('on');v.controls=false;v.load()})})();
 </script>
 </body>
 </html>
