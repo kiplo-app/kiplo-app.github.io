@@ -24,17 +24,23 @@
 <meta property="og:image:alt" content="Kiplo">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:0}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0}
 .facts dt{font-weight:600}
-.facts dd{margin:0}
+.facts dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:480px){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:12px}}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:18px 0 8px;padding:0;list-style:none}
 .shots.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.prose .shots{padding:0}
+.shots.poses{grid-template-columns:1.4216fr .7035fr .6873fr}
+.shots.poses img{border-radius:8px;box-shadow:0 0 0 1px rgba(32,28,26,.08)}
+@media (max-width:640px){.shots.poses{grid-template-columns:1fr 1fr}.shots.poses li:first-child{grid-column:1/-1}}
 .shots li{margin:0}
 .shots a{display:block;text-decoration:none;color:inherit}
 .shots img{display:block;width:100%;height:auto;border-radius:12px;background:#ece5d8}
 .shots span{display:block;font-size:14px;margin-top:6px;opacity:.75}
 .dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 26px}
 .press h2{margin-top:44px}
+.press .card h2{margin-top:0}
 .prose .dl a.btn{color:var(--paper);text-decoration:none}
 </style>
 </head>
@@ -86,10 +92,18 @@
 </ul>
 
 <h2 id="images">Screenshots and icon</h2>
-<p>Free to use for articles about Kiplo. PNG files, full App Store resolution.</p>
-<div class="dl"><a class="btn" href="/press/kiplo-press-kit.zip" download>Download everything (ZIP, 32 MB)</a></div>
+<p>Free to use for articles about Kiplo. PNG files, full resolution.</p>
+<div class="dl"><a class="btn" href="/press/kiplo-press-kit.zip" download>Download everything (ZIP, 36 MB)</a></div>
 
-<h3>iPhone Duo</h3>
+<h3 id="duo-captures">iPhone Duo, plain screen captures</h3>
+<p>One for each position, straight from the app: no frame, no text added.</p>
+<ul class="shots poses">
+<li><a href="/press/captures/duo-raw-open.png"><img src="/press/thumbs/duo-raw-open.jpg" alt="Kiplo unfolded on iPhone Duo: the contents of the Recipes notebook on the left page, a video on the right page" loading="lazy" width="900" height="633"><span><strong>Unfolded.</strong> The notebook opens like a book: its contents on the left page, the video on the right. Pages turn under your finger.</span></a></li>
+<li><a href="/press/captures/duo-raw-half.png"><img src="/press/thumbs/duo-raw-half.jpg" alt="Kiplo half folded on iPhone Duo: the video and its notes on the top screen, large player buttons on the bottom one" loading="lazy" width="633" height="900"><span><strong>Half folded.</strong> Fold it on a video page and the player opens by itself: video and notes on top, big buttons below.</span></a></li>
+<li><a href="/press/captures/duo-raw-closed.png"><img src="/press/thumbs/duo-raw-closed.jpg" alt="Kiplo on the cover screen of a closed iPhone Duo: all notebooks in two columns" loading="lazy" width="619" height="900"><span><strong>Closed.</strong> All your notebooks on the cover screen, under one thumb.</span></a></li>
+</ul>
+
+<h3>iPhone Duo, ready to publish</h3>
 <ul class="shots wide">
 <li><a href="/press/captures/duo-en-1.png"><img src="/press/thumbs/duo-en-1.jpg" alt="Kiplo on iPhone Duo unfolded: the video on the left page, notes on the right" loading="lazy" width="720" height="507"><span>Unfolded: a real notebook</span></a></li>
 <li><a href="/press/captures/duo-en-2.png"><img src="/press/thumbs/duo-en-2.jpg" alt="Kiplo notebooks on iPhone Duo unfolded" loading="lazy" width="720" height="507"><span>Your notebooks</span></a></li>
